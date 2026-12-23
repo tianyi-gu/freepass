@@ -9,17 +9,17 @@ const FDIC_CATALOG_URL = 'https://playmoneysmart.fdic.gov/';
 
 const MONEY_SMART_COURSES = [
   { title: 'Your Income and Expenses', desc: 'Track and understand your money coming in and money going out.' },
-  { title: 'Making Housing Decisions', desc: 'Explore options when estimating housing payments and acquiring a rental.' },
+  { title: 'Making Housing Decisions', desc: 'Estimate monthly housing costs and learn what to expect when renting.' },
   { title: 'Your Money Values and Influences', desc: 'Understand what matters to you and how it affects your finance management.' },
-  { title: 'Your Spending and Saving Plan', desc: 'Use your finance information to develop a spending and saving plan.' },
+  { title: 'Your Spending and Saving Plan', desc: 'Make a plan for everyday spending and saving.' },
   { title: 'Building Your Financial Future', desc: 'Create a personal plan to build assets for a solid financial future.' },
   { title: 'You Can Bank On It', desc: 'Understand banking services and build a positive relationship with a financial institution.' },
   { title: 'Your Savings', desc: 'Find ways to save money for your goals, large purchases, and unexpected expenses.' },
-  { title: 'Borrowing Basics', desc: 'Research and consider options for borrowing money and what they entail.' },
+  { title: 'Borrowing Basics', desc: 'Compare borrowing options and understand the costs of each.' },
   { title: 'Buying a Home', desc: 'Prepare to finance the purchase of a home, and move forward to finalize.' },
   { title: 'Credit Reports and Scores', desc: 'Learn ways to understand, access, and improve your credit reports and scores.' },
   { title: 'Managing Debt', desc: 'Understand the meaning of debt and how to manage it.' },
-  { title: 'Using Credit Cards', desc: 'Learn how credit cards work and how to manage its finances.' },
+  { title: 'Using Credit Cards', desc: 'Learn how credit cards work and how to manage your balance.' },
   { title: 'Disasters - Financial Preparation', desc: 'Learn ways to prepare financially for potential disasters and recover.' },
   { title: 'Protecting Your Identity', desc: 'Learn asset risk management and how to protect yourself against fraud.' },
 ];
@@ -30,11 +30,10 @@ export default function MoneySmartScreen() {
       <FreepassHeader title="Money Smart" showBack showLogo={false} />
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.fundLabel}>FREEPASS</Text>
-          <Text style={styles.title}>Learning Academy</Text>
-          <Text style={styles.subtitle}>FDIC Money Smart</Text>
+          <Text style={styles.subtitle}>Learning Academy</Text>
+          <Text style={styles.title}>FDIC Money Smart</Text>
           <Text style={styles.body}>
-            Choose a topic below to practice everyday money skills. Lessons open on the FDIC website.
+            Practice everyday money skills with free lessons on the FDIC website.
           </Text>
         </View>
 
@@ -51,18 +50,22 @@ export default function MoneySmartScreen() {
           </Pressable>
         </View>
 
-        <Text style={styles.courseListTitle}>Course topics (each opens the FDIC Money Smart site):</Text>
-        {MONEY_SMART_COURSES.map((c, i) => (
-          <View key={i} style={styles.courseRow}>
-            <Pressable style={styles.courseBtn} onPress={() => openWebUrl(FDIC_CATALOG_URL)}>
+        <Text style={styles.courseListTitle}>Course topics</Text>
+        <Text style={styles.body}>Each topic opens the FDIC catalog. Choose the matching lesson there.</Text>
+        {MONEY_SMART_COURSES.map((c) => (
+          <Pressable key={c.title} style={styles.courseRow} accessibilityRole="link"
+            accessibilityHint="Opens the FDIC Money Smart catalog"
+            onPress={() => openWebUrl(FDIC_CATALOG_URL)}>
+            <View style={styles.courseText}>
               <Text style={styles.courseBtnText}>{c.title}</Text>
-            </Pressable>
-            <Text style={styles.courseDesc}>{c.desc}</Text>
-          </View>
+              <Text style={styles.courseDesc}>{c.desc}</Text>
+            </View>
+            <Text accessible={false} style={styles.arrow}>↗</Text>
+          </Pressable>
         ))}
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Financial Education:</Text>
+          <Text style={styles.sectionTitle}>More financial education</Text>
           <Text style={styles.body}>
             Access additional financial wellness resources provided by The Fountain Fund through Banzai.
           </Text>
@@ -84,26 +87,10 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: { padding: 20, paddingBottom: 48 },
   header: {
-    marginBottom: 24,
-  },
-  fundLabel: {
-    fontSize: 12,
-    color: FreepassColors.accentLight,
-    letterSpacing: 1,
-    marginBottom: 4,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '800',
-    color: FreepassColors.accentLight,
-    marginBottom: 4,
-  },
-  subtitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: FreepassColors.white,
     marginBottom: 12,
   },
+  title: { fontSize: 28, fontWeight: '800', color: FreepassColors.white, marginBottom: 8 },
+  subtitle: { fontSize: 16, fontWeight: '600', color: FreepassColors.mint, marginBottom: 6 },
   body: {
     fontSize: 15,
     color: FreepassColors.white,
@@ -111,7 +98,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   section: {
-    marginBottom: 24,
+    marginBottom: 12,
   },
   sectionTitle: {
     fontSize: 18,
@@ -120,7 +107,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   ctaBtn: {
-    backgroundColor: FreepassColors.primaryDark,
+    backgroundColor: FreepassColors.mint,
     paddingVertical: 14,
     borderRadius: 10,
     alignItems: 'center',
@@ -129,35 +116,19 @@ const styles = StyleSheet.create({
   ctaText: {
     fontSize: 15,
     fontWeight: '700',
-    color: FreepassColors.white,
+    color: FreepassColors.primaryDark,
   },
-  courseListTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: FreepassColors.white,
-    marginBottom: 16,
-  },
+  courseListTitle: { fontSize: 20, fontWeight: '700', color: FreepassColors.white, marginTop: 14, marginBottom: 6 },
   courseRow: {
     flexDirection: 'row',
-    marginBottom: 12,
-    gap: 12,
+    alignItems: 'center',
+    borderTopColor: '#52718B',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingVertical: 14,
+    gap: 14,
   },
-  courseBtn: {
-    flex: 1,
-    backgroundColor: FreepassColors.accent,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: 8,
-  },
-  courseBtnText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: FreepassColors.primary,
-  },
-  courseDesc: {
-    flex: 1,
-    fontSize: 13,
-    color: FreepassColors.accentLight,
-    lineHeight: 20,
-  },
+  courseText: { flex: 1 },
+  courseBtnText: { fontSize: 17, fontWeight: '700', color: FreepassColors.white },
+  courseDesc: { fontSize: 15, color: '#D5E4F1', lineHeight: 21, marginTop: 4 },
+  arrow: { fontSize: 23, color: FreepassColors.mint },
 });
