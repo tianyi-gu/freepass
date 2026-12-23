@@ -1,6 +1,6 @@
 # FreePass Privacy Policy
 
-**Updated:** December 22, 2026
+**Updated:** December 23, 2026
 **FreePass owner and privacy contact:** Michael Butler, mbutler@fountainfund.org
 
 Michael Butler independently owns FreePass. The Fountain Fund supports the project. It does not own or operate FreePass.

@@ -44,11 +44,23 @@ await check('Casey enforces current consent', '/functions/v1/casey', async r => 
   assert.equal(r.status, 403);
   assert.equal((await r.json()).error, 'consent_required');
 }, { method: 'POST', body: JSON.stringify({ action: 'chat', consentVersion: 1, message: 'Health check' }) });
-await check('Privacy policy available with current providers', 'https://freepass-privacy.vercel.app', async r => {
-  assert.equal(r.status, 200);
-  const html = await r.text();
-  assert.ok(html.includes('OpenAI') && html.includes('Gmail'));
-});
+const site = 'https://freepass-privacy.vercel.app';
+async function checkPage(path, name, expected) {
+  await check(name, site + path, async r => {
+    assert.equal(r.status, 200);
+    assert.equal(new URL(r.url).origin, site);
+    const html = await r.text();
+    for (const phrase of ['Michael Butler independently owns FreePass', 'The Fountain Fund supports the project', ...expected]) {
+      assert.ok(html.includes(phrase));
+    }
+  });
+}
+for (const path of ['/', '/privacy/']) {
+  await checkPage(path, 'FreePass privacy policy at ' + path, ['OpenAI', 'Google/Gmail', 'href="/support/"']);
+}
+await checkPage('/support/', 'Support contact and account deletion help', [
+  'mailto:mbutler@fountainfund.org', 'Delete Account', 'href="/privacy/"',
+]);
 // One synthetic provider call daily or when explicitly requested; no customer input.
 if (process.env.CHECK_CASEY_MODEL === 'true') {
   await check('Live Casey directory routing', '/functions/v1/casey', async r => {

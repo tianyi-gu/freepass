@@ -7,7 +7,8 @@ See the [live December 22 review check](audit/REVIEW_2026-12-22.md). Build 15 re
 - [x] Apply the website corrections and PA CareerLink West map pin. Confirmed all 102 published listings have map coordinates and at least one contact method.
 - [ ] Account Holder reviews the updated Apple agreement and restores submission access.
 - [ ] Confirm the appropriate enrollment and domain requirements with App Review given Mike’s ownership and the external lender.
-- [ ] Confirm contact, publish the corrected policy and a dedicated FreePass support page, and verify domain control.
+- [x] December 23. Published the [corrected policy](https://freepass-privacy.vercel.app/) and [support page](https://freepass-privacy.vercel.app/support/) on the existing host with the existing public contact. Restored scheduled monitoring and added checks for both pages.
+- [ ] Remove the temporary email outage notice from the support page after a successful delivery test. Confirm that Apple accepts the hosting and account domains before resubmission.
 - [ ] Update the app name, description, URLs, screenshots and review notes to reflect the actual owner and features.
 - [ ] Upload a new build, test on physical devices via TestFlight and resolve the outstanding review issue before submitting again.
 

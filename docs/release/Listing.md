@@ -35,7 +35,6 @@ Casey is optional. Tap Casey to see the OpenAI disclosure before any chat, audio
 
 ## Publisher checklist — keep out of the listing
 
-- Confirm the proposed name is available and Mike approves the attribution and support address. Use the new name consistently on Apple surfaces.
-- Resolve provider classification with App Review. Confirm the acceptable owner-controlled domain and registered team email. Publish both pages from site/ on that domain over HTTPS and test them publicly. Set Support URL to /support/ and Privacy Policy URL to /privacy/ on it. Replace PRIVACY_POLICY_URL in constants/ai-consent.ts and the policy probe in scripts/check-production-health.mjs before the final build. Do not use a guessed URL.
-- Recheck the privacy disclosures, age questions and distribution territories. Verify the reviewer account without pasting credentials into free text. Confirm all listing claims and screenshot sizes against the actual release binary.
-- After agreement acceptance and access verification, build a new signed version. Verify TestFlight on physical iPhone and iPad, including audio, photo picker, login, recovery, deletion and consent. Retain manual release. Do not resubmit unchanged build 15.
+- The policy at https://freepass-privacy.vercel.app/ matches the app’s existing link. Use https://freepass-privacy.vercel.app/support/ for app support. The static site deploys from https://github.com/tianyi-gu/freepass-privacy. Keep the root and /privacy/ copy identical. A change to the embedded URL requires another build.
+- Check Apple’s classification, enrollment and domain requirements. Hosting alone does not establish team email alignment. Keep manual release selected.
+- Recheck the age rating, territories, review login, privacy disclosures, final listing, screenshots and build selection. Test the uploaded release on physical devices. Do not resubmit build 15.
