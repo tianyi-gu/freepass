@@ -2,14 +2,15 @@
 
 See the [live December 22 review check](audit/REVIEW_2026-12-22.md). Build 15 remains rejected under 3.2.1(viii). All previous TestFlight builds have expired.
 
-- [ ] Restore authentication email delivery. A live signup failed on December 22. Keep confirmation enabled and verify signup, resend, confirmation, password reset and login with a disposable address. The scheduled health check verifies configuration only.
+- [x] December 23. Verified [account email](audit/EMAIL_SETUP.md) with two disposable signups on production. Confirmation is required. The scheduled health check verifies configuration only.
 - [x] Deploy Casey v3 and check voice, consent, routing and signed-in recommendations against published resources.
 - [x] Apply the website corrections and PA CareerLink West map pin. Confirmed all 102 published listings have map coordinates and at least one contact method.
-- [ ] Account Holder reviews the updated Apple agreement and restores submission access.
+- [x] December 23. The Account Holder confirmed acceptance of the updated agreement. App Store Connect access, reviewer sign-in and profile access were verified.
 - [ ] Confirm the appropriate enrollment and domain requirements with App Review given Mike’s ownership and the external lender.
 - [x] December 23. Published the [corrected policy](https://freepass-privacy.vercel.app/) and [support page](https://freepass-privacy.vercel.app/support/) on the existing host with the existing public contact. Restored scheduled monitoring and added checks for both pages.
-- [ ] Remove the temporary email outage notice from the support page after a successful delivery test. Confirm that Apple accepts the hosting and account domains before resubmission.
-- [ ] Update the app name, description, URLs, screenshots and review notes to reflect the actual owner and features.
+- [x] Replaced the outage notice with confirmation and password reset instructions after delivery tests passed.
+- [x] Saved the FreePass Philly U.S. listing, support URL and screenshots.
+- [ ] Verify updated review notes and attachments when selecting the new build. Confirm distribution territories.
 - [ ] Upload a new build, test on physical devices via TestFlight and resolve the outstanding review issue before submitting again.
 
 ## Historical checks for build 15

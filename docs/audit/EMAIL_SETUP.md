@@ -1,6 +1,13 @@
 # FreePass authentication email
 
-**December 22, 2026 update.** A production signup failed while sending the confirmation email. The SMTP server rejected authentication. Keep email confirmation enabled. Revalidate the dedicated sender and complete the delivery checks below before release. The successful September checks are historical.
+## December 23, 2026 recovery
+
+Google restored the dedicated sender after an appeal. The first production signup attempt after restoration still failed. Once Gmail accepted the existing SMTP credential, the same production configuration worked again. Email confirmation remains required.
+
+- All 12 checks passed using a disposable alias of the dedicated mailbox. These covered signup, blocked sign-in before confirmation, initial and resent delivery, link redemption, sign-in, reset email delivery, rejection of an incorrect code, acceptance of the correct code, rejection of the old password, sign-in with the new password and deletion.
+- A separate Gmail inbox received a confirmation and a recovery code. The confirmation link worked. A sample survey answer and completion flag persisted across sessions. The reset code worked and the new password opened the correct profile.
+- Both test identities were deleted. Database checks found no remaining test users or profiles, and no remaining survey answer for the second identity. The failed signup also left no user.
+- The [support site](https://freepass-privacy.vercel.app/support/) now explains how to request another email. The checks used production authentication endpoints. Physical device tests and delivery to other email providers remain open.
 
 ## September 17, 2026 setup
 
