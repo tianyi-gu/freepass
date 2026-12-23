@@ -1,3 +1,4 @@
+import { LoadError } from '@/components/load-error';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -11,9 +12,9 @@ import { resourceMatchesCategory } from '@/lib/resource-utils';
 
 export default function ResourceTypesScreen() {
   const insets = useSafeAreaInsets();
-  const { categories } = useResourceCategories();
+  const { categories, loading: catsLoading, error: categoryError, refetch: reloadCategories } = useResourceCategories();
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>(undefined);
-  const { resources: allResources, loading } = useResources();
+  const { resources: allResources, loading: resLoading, error, refetch } = useResources();
   const { isSaved, toggleSave } = useSavedResources();
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -53,8 +54,10 @@ export default function ResourceTypesScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {loading ? (
+        {catsLoading || resLoading ? (
           <ActivityIndicator color={FreepassColors.white} style={{ marginTop: 20 }} />
+        ) : error || categoryError ? (
+          <LoadError label="Resources and categories" onRetry={() => { reloadCategories(); void refetch(); }} />
         ) : resources.length === 0 ? (
           <Text style={styles.emptyText}>No resources found for this category.</Text>
         ) : resources.map((r) => (

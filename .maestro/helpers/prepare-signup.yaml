@@ -2,21 +2,35 @@ appId: org.thefountainfund.freepass.app
 # iOS Keychain survives reinstall. Sign out through FreePass so tests do not
 # erase credentials belonging to other apps on the simulator.
 ---
-- assertVisible: "QUICK ACCESS"
+- assertVisible: "Quick access"
 - runFlow:
     when:
-      visible: ".*CREATE FREE ACCOUNT.*"
+      visible: "Create free account"
     commands:
-      - tapOn: ".*CREATE FREE ACCOUNT.*"
+      - tapOn:
+          text: "Create free account"
+          retryTapIfNoChange: true
+      - extendedWaitUntil:
+          visible: "LOG IN"
+          timeout: 15000
 - runFlow:
     when:
-      visible: "QUICK ACCESS"
+      visible: "Quick access"
     commands:
       - tapOn: "Open menu"
       - tapOn:
           text: ".*Account.*"
           index: 0
-      - scrollUntilVisible:
-          element: ".*Log Out.*"
-      - tapOn: ".*Log Out.*"
+      - runFlow:
+          when:
+            visible: ".*CREATE AN ACCOUNT.*"
+          commands:
+            - tapOn: ".*CREATE AN ACCOUNT.*"
+      - runFlow:
+          when:
+            notVisible: "LOG IN"
+          commands:
+            - scrollUntilVisible:
+                element: ".*Log Out.*"
+            - tapOn: ".*Log Out.*"
 - assertVisible: "LOG IN"

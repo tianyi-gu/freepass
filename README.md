@@ -43,11 +43,21 @@ production.
 ```bash
 npm run check             # TypeScript, ESLint, unit/security-contract tests
 npx expo-doctor            # project health
+bash tests/database/run.sh # disposable Postgres with synthetic Auth and Storage schemas
 # Run selected .maestro flows against a Release simulator build.
 # Flows 07/08 require MAESTRO_EMAIL and MAESTRO_PASSWORD in the environment.
 # Signup/email delivery requires configured production SMTP.
 # npm run evaluate:casey  # opt-in paid API evaluation with synthetic prompts
 ```
+
+The database test requires local PostgreSQL binaries (including initdb, pg_ctl and psql).
+It creates a private temporary cluster with TCP disabled. It never uses a hosted project.
+It exercises the app schema, policies, triggers and functions. Hosted email and Storage
+object transfers need separate verification.
+
+Expo SDK 54 expects the streaming interface from tar 7. The postinstall script adapts
+the pinned Expo CLI's template reader to tar 8. Keep install scripts enabled for native
+prebuild. Recheck this adapter and the Metro overrides on SDK upgrades.
 
 ## Project layout
 

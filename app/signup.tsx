@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -12,7 +12,8 @@ type Mode = 'welcome' | 'signup' | 'login' | 'confirmed' | 'forgot' | 'reset';
 
 export default function SignupScreen() {
   const { signUp, logIn, continueAsGuest, resetPassword, confirmPasswordReset, resendConfirmation } = useUser();
-  const [mode, setMode] = useState<Mode>('welcome');
+  const params = useLocalSearchParams<{ mode?: string }>();
+  const [mode, setMode] = useState<Mode>(params.mode === 'login' ? 'login' : 'welcome');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -169,7 +170,10 @@ export default function SignupScreen() {
 
   return (
     <View style={styles.container}>
-      <FreepassHeader showLogo showBack={mode !== 'welcome'} showMenu={false} />
+      <FreepassHeader showLogo showBack showMenu={false} onBack={() => {
+        if (router.canGoBack()) router.back();
+        else router.replace('/(drawer)');
+      }} />
       <KeyboardAvoidingView
         style={styles.scroll}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>

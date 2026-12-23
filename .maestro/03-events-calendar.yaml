@@ -3,8 +3,11 @@ name: Event calendar shows real entries or an honest empty state
 ---
 - launchApp:
     clearState: true
-- assertVisible: "QUICK ACCESS"
-- tapOn: ".*Events.*"
+- assertVisible: "Quick access"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Events"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: ".*(SHARE|No upcoming events).*"
     timeout: 20000

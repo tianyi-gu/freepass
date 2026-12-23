@@ -4,11 +4,15 @@ name: Launch, welcome screen, continue as guest
 - launchApp:
     clearState: true
 - assertVisible: "FreePass"
-- assertVisible: "QUICK ACCESS"
+- assertVisible: "Quick access"
 # Guest entry: go to signup screen, then continue as guest
 - runFlow: helpers/prepare-signup.yaml
 - assertVisible: ".*CREATE AN ACCOUNT.*"
 - assertVisible: "LOG IN"
-- tapOn: "Continue as Guest"
-- assertVisible: "QUICK ACCESS"
-- assertVisible: "EXPLORE"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Continue as Guest"
+    retryTapIfNoChange: true
+- assertVisible: "Quick access"
+- scrollUntilVisible:
+    element: "Explore"

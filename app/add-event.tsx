@@ -47,6 +47,10 @@ export default function AddEventScreen() {
 
     const endDate = form.endTime.trim() ? new Date(form.endTime.trim()) : null;
 
+    if (endDate && !(endDate.getTime() > eventDate.getTime())) {
+      Alert.alert('Invalid end time', 'Enter a date and time after the start, or leave the end time blank.');
+      return;
+    }
     setLoading(true);
     try {
       const { error } = await supabase.from('events').insert({
@@ -56,7 +60,7 @@ export default function AddEventScreen() {
         location: form.location.trim() || null,
         address: form.address.trim() || null,
         event_date: eventDate.toISOString(),
-        end_date: endDate && !isNaN(endDate.getTime()) ? endDate.toISOString() : null,
+        end_date: endDate?.toISOString() ?? null,
         // RLS only accepts unpublished submissions — a staff member reviews
         // and publishes. (Inserting is_published: true was silently rejected
         // by the database while the app claimed the event was live.)

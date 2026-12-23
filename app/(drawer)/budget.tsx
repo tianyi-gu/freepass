@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
+import { parseDollars } from '@/lib/budget-math';
+import { useCallback, useRef, useMemo, useState } from 'react';
 import {
   Alert,
   Keyboard,
@@ -94,16 +95,19 @@ export default function BudgetScreen() {
     return suggestions;
   }, [isOverBudget, sortedCategories, topCategory, categoryTotals, currentTotal, monthlyBudget, currentDay, daysInMonth]);
 
+  const savingExpense = useRef(false);
   const handleAddExpense = useCallback(async () => {
-    const amount = parseFloat(expenseAmount);
-    if (!Number.isFinite(amount) || amount <= 0) {
-      Alert.alert('Invalid Amount', 'Please enter a valid amount.');
+    const amount = parseDollars(expenseAmount);
+    if (amount === null) {
+      Alert.alert('Invalid Amount', 'Enter a positive amount with up to two decimal places.');
       return;
     }
     if (!expenseDesc.trim()) {
       Alert.alert('Missing Description', 'Please enter a description.');
       return;
     }
+    if (savingExpense.current) return;
+    savingExpense.current = true;
     try {
       await addExpense({
       amount,
@@ -115,6 +119,8 @@ export default function BudgetScreen() {
     } catch {
       Alert.alert('Could not save expense', 'Your expense was not saved. Please try again.');
       return;
+    } finally {
+      savingExpense.current = false;
     }
     setExpenseAmount('');
     setExpenseDesc('');
@@ -124,9 +130,9 @@ export default function BudgetScreen() {
   }, [expenseAmount, expenseDesc, expenseCategory, expenseTag, addExpense]);
 
   const handleSetBudget = useCallback(async () => {
-    const amount = parseFloat(budgetInput);
-    if (!Number.isFinite(amount) || amount <= 0) {
-      Alert.alert('Invalid Amount', 'Please enter a valid budget amount.');
+    const amount = parseDollars(budgetInput);
+    if (amount === null) {
+      Alert.alert('Invalid Amount', 'Enter a positive budget with up to two decimal places.');
       return;
     }
     try {

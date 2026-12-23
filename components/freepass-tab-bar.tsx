@@ -24,6 +24,9 @@ export function FreepassTabBar({ activeTab }: { activeTab: TabId }) {
         return (
           <Pressable
             key={tab.id}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: isActive }}
+            accessibilityLabel={tab.label}
             style={styles.tab}
             onPress={() => router.replace(tab.route as never)}
             android_ripple={{ color: FreepassColors.primaryDark }}>
@@ -31,7 +34,7 @@ export function FreepassTabBar({ activeTab }: { activeTab: TabId }) {
               <IconSymbol
                 name={tab.icon as any}
                 size={22}
-                color={isActive ? FreepassColors.white : 'rgba(255,255,255,0.5)'}
+                color={isActive ? FreepassColors.primaryDark : '#D5E4F1'}
               />
             </View>
             <Text style={[styles.label, isActive && styles.labelActive]}>{tab.label}</Text>
@@ -66,15 +69,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   iconWrapActive: {
-    backgroundColor: FreepassColors.accent,
+    backgroundColor: FreepassColors.mint,
   },
   label: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '500',
-    color: 'rgba(255,255,255,0.5)',
+    color: '#D5E4F1',
   },
   labelActive: {
-    color: FreepassColors.accentLight,
+    color: FreepassColors.mint,
     fontWeight: '700',
     opacity: 1,
   },

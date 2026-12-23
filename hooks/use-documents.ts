@@ -57,7 +57,7 @@ const BUCKET = 'documents';
 
 export function useDocuments(userId: string | null) {
   const [documents, setDocuments] = useState<UserDocument[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(!!userId);
   const [isUploading, setIsUploading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 

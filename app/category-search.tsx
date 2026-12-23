@@ -1,3 +1,4 @@
+import { LoadError } from '@/components/load-error';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -9,20 +10,22 @@ import { useResources, useResourceCategories } from '@/hooks/use-resources';
 import { resourceMatchesCategory } from '@/lib/resource-utils';
 
 export default function CategorySearchScreen() {
-  const { categories, loading: catsLoading } = useResourceCategories();
-  const { resources, loading: resLoading } = useResources();
+  const { categories, loading: catsLoading, error: categoryError, refetch: reloadCategories } = useResourceCategories();
+  const { resources, loading: resLoading, error, refetch } = useResources();
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   const toggle = (id: string) => setExpanded((e) => ({ ...e, [id]: !e[id] }));
 
-  const loading = catsLoading || resLoading;
+
 
   return (
     <View style={styles.container}>
       <FreepassHeader title="Category Search" showBack showLogo={false} />
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {loading ? (
+        {catsLoading || resLoading ? (
           <ActivityIndicator color={FreepassColors.primary} style={{ marginTop: 40 }} />
+        ) : error || categoryError ? (
+          <LoadError label="Resources and categories" onRetry={() => { reloadCategories(); void refetch(); }} />
         ) : categories.length === 0 ? (
           <Text style={styles.emptyText}>No categories available.</Text>
         ) : (

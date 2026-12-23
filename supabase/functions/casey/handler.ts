@@ -60,7 +60,7 @@ export function createCaseyHandler(config: Config, transport: typeof fetch = fet
       }
       const body = await boundedJson(request, signal);
       if (body.consentVersion !== CASEY_CONSENT_VERSION) throw new RequestError(403, 'consent_required');
-      if (!['chat', 'speech', 'transcribe'].includes(String(body.action))) throw new RequestError(400, 'invalid_action');
+      if (typeof body.action !== 'string' || !['chat', 'speech', 'transcribe'].includes(body.action)) throw new RequestError(400, 'invalid_action');
       // Hash addresses with a server secret; never store raw IPs or messages.
       // Hosted Supabase receives CF-Connecting-IP from its Cloudflare gateway.
       // If gateway forwarding is unavailable all guests share a conservative
@@ -114,6 +114,7 @@ export function createCaseyHandler(config: Config, transport: typeof fetch = fet
         if (!item || typeof item !== 'object') throw new RequestError(400, 'invalid_history');
         const turn = item as CaseyTurn;
         if (!['user','assistant'].includes(turn.role) || typeof turn.content !== 'string' || turn.content.length > 3000) throw new RequestError(400, 'invalid_history');
+        if (turn.role === 'user' && isCrisisMessage(turn.content)) continue;
         history.push({ role: turn.role, content: turn.content });
       }
       // The server loads the authoritative directory; client-supplied records,

@@ -1,4 +1,5 @@
 import { Alert, Linking } from 'react-native';
+import { dialTarget } from './contact';
 
 // Linking.openURL REJECTS when the OS can't handle a URL — a scheme-less
 // website from the imported data ('www.example.org'), prose in a phone field
@@ -25,16 +26,26 @@ export async function openWebUrl(url: string | null | undefined): Promise<void> 
 }
 
 export async function openPhone(phone: string | null | undefined): Promise<void> {
-  const digits = (phone ?? '').replace(/[^0-9+]/g, '');
-  if (!digits) {
+  const target = dialTarget(phone);
+  if (!target) {
     Alert.alert('No phone number', 'No valid phone number is listed. Check the website or visit in person.');
     return;
   }
-  try {
-    await Linking.openURL(`tel:${digits}`);
-  } catch {
-    Alert.alert('Could not start call', `Please dial ${phone} manually.`);
+  const call = async () => {
+    try {
+      await Linking.openURL(`tel:${target.number}`);
+    } catch {
+      Alert.alert('Could not start call', `Please dial ${phone} manually.`);
+    }
+  };
+  if (target.extension) {
+    Alert.alert(`Extension ${target.extension}`, `After the call connects, enter ${target.extension} when prompted.`, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Call', onPress: call },
+    ]);
+    return;
   }
+  await call();
 }
 
 export async function openEmail(email: string | null | undefined): Promise<void> {

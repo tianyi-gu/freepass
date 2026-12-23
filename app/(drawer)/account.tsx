@@ -98,8 +98,12 @@ export default function AccountScreen() {
   const [deleting, setDeleting] = useState(false);
 
   const handleLogOut = useCallback(async () => {
-    await logOut();
-    router.replace('/signup');
+    try {
+      await logOut();
+      router.replace('/signup');
+    } catch {
+      Alert.alert('Could not sign out', 'Check your connection and try again before sharing this device.');
+    }
   }, [logOut]);
 
   const handleDeleteAccount = useCallback(() => {

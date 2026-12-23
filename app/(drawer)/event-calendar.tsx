@@ -6,7 +6,9 @@ import { FreepassHeader } from '@/components/freepass-header';
 import { FreepassTabBar } from '@/components/freepass-tab-bar';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { FreepassColors } from '@/constants/theme';
-import { supabase } from '@/lib/supabase';
+import { isCurrentOrUpcoming } from '@/lib/event-time';
+import { useEvents } from '@/hooks/use-events';
+import { LoadError } from '@/components/load-error';
 
 interface EventItem {
   id: string;
@@ -19,28 +21,17 @@ interface EventItem {
 }
 
 export default function EventCalendarScreen() {
-  const [allEvents, setAllEvents] = useState<EventItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
+  const { events: allEvents, loading, error, refetch } = useEvents();
+  const [now, setNow] = useState(Date.now);
   useEffect(() => {
-    supabase
-      .from('events')
-      .select('*')
-      .order('event_date', { ascending: true })
-      .then(({ data, error: err }) => {
-        if (err) setError(err.message);
-        setAllEvents(data ?? []);
-        setLoading(false);
-      });
+    const tick = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(tick);
   }, []);
-
-  const now = new Date().toISOString();
   const { upcoming, past } = useMemo(() => {
     const up: EventItem[] = [];
     const pa: EventItem[] = [];
     for (const e of allEvents) {
-      if (e.event_date >= now) up.push(e);
+      if (isCurrentOrUpcoming(e, now)) up.push(e);
       else pa.push(e);
     }
     pa.reverse();
@@ -97,19 +88,16 @@ export default function EventCalendarScreen() {
         {loading ? (
           <ActivityIndicator color={FreepassColors.primary} style={{ marginTop: 20 }} />
         ) : error ? (
-          <View style={styles.emptyState}>
-            <Text style={styles.errorText}>Could not load events.</Text>
-            <Text style={styles.emptySub}>{error}</Text>
-          </View>
-        ) : allEvents.length === 0 ? (
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyText}>No events yet</Text>
-            <Text style={styles.emptySub}>Check back soon or add your own!</Text>
-          </View>
+          <LoadError label="Events" onRetry={refetch} />
         ) : (
           <>
-            {upcoming.length > 0 && (
-              <Text style={styles.sectionLabel}>Upcoming</Text>
+            {upcoming.length ? (
+              <Text style={styles.sectionLabel}>Current and upcoming</Text>
+            ) : (
+              <View style={styles.emptyState}>
+                <Text style={styles.emptyText}>No upcoming events</Text>
+                <Text style={styles.emptySub}>Check back soon or suggest an event above.</Text>
+              </View>
             )}
             {upcoming.map((event) => (
               <View key={event.id} style={styles.eventCard}>

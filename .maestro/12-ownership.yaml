@@ -6,7 +6,10 @@ name: FreePass guest attribution and support
     visible: ".*Supported by The Fountain Fund.*"
     timeout: 20000
 - assertVisible: "FreePass"
-- tapOn: "Open menu"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Open menu"
+    retryTapIfNoChange: true
 - tapOn:
     text: ".*Account.*"
     index: 0

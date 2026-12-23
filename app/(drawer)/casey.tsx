@@ -25,7 +25,7 @@ import { useAiConsent } from '@/contexts/ai-consent-context';
 import { useUser } from '@/contexts/user-context';
 import { supabase } from '@/lib/supabase';
 import { cancelCaseyRequests, CaseyRequestError, requestCasey } from '@/lib/casey-client';
-import { CASEY_CRISIS_REPLY, CASEY_MAX_HISTORY, CASEY_MAX_MESSAGE, isCrisisMessage } from '@/lib/casey-contract';
+import { CASEY_CRISIS_REPLY, caseyHistory, CASEY_MAX_MESSAGE, isCrisisMessage } from '@/lib/casey-contract';
 
 // Provider keys live in the Supabase edge function, never in the app bundle.
 const MAX_RECORDING_MS = 60000;
@@ -377,6 +377,13 @@ export default function CaseyScreen() {
     }
   }, [aiAllowed, stopAndTranscribe, stopSpeaking]);
 
+  useEffect(() => {
+    if (aiConsent.status === 'declined') {
+      setMessages([OPENING_MESSAGE]);
+      setInput('');
+    }
+  }, [aiConsent.status]);
+
   // Clean up on unmount
   useEffect(() => {
     const cachedFiles = ttsFileCacheRef.current;
@@ -406,7 +413,7 @@ export default function CaseyScreen() {
       .select('id').limit(1)
       .eq('is_published', true)
       .then(({ data, error }) => {
-        if (error || !data) {
+        if (error || !data?.length) {
           if (__DEV__) console.error('[Casey] Supabase fetch error:', error);
           setResourcesStatus('error');
           return;
@@ -427,7 +434,7 @@ export default function CaseyScreen() {
     inFlightRef.current = true;
 
     const userMsg: Message = { id: Date.now().toString(), role: 'user', text };
-    const historySnapshot = [...messages, userMsg];
+    const historySnapshot = [...messages.slice(-39), userMsg];
     setMessages(historySnapshot);
     setInput('');
 
@@ -435,7 +442,7 @@ export default function CaseyScreen() {
     // a model (or its safety-filter fallback path) for this.
     if (isCrisisMessage(text)) {
       setMessages((prev) => [
-        ...prev,
+        ...prev.slice(-39),
         { id: `${Date.now() + 1}`, role: 'bot', text: CASEY_CRISIS_REPLY, synthetic: true },
       ]);
       inFlightRef.current = false;
@@ -447,7 +454,7 @@ export default function CaseyScreen() {
     try {
       const result = await requestCasey<{ reply: string }>({
         action: 'chat', message: text,
-        history: messages.filter((m) => !m.synthetic).slice(-CASEY_MAX_HISTORY).map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
+        history: caseyHistory(messages),
         personalize: !!user && !user.isGuest && shareProfile === true,
       }, () => aiAllowedRef.current);
       if (!aiAllowedRef.current) return;

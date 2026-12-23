@@ -22,9 +22,12 @@ name: Login from a fresh install completes (no indefinite spinner)
     index: 0
 # Login must resolve one way or the other within the app's request timeout.
 - extendedWaitUntil:
-    visible: "QUICK ACCESS"
+    visible: "Quick access"
     timeout: 25000
-- tapOn: "Open menu"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Open menu"
+    retryTapIfNoChange: true
 - tapOn:
     text: ".*Account.*"
     index: 0

@@ -3,19 +3,31 @@ name: Revised OpenAI notice and in-chat revocation
 ---
 - launchApp:
     clearState: true
-- assertVisible: "QUICK ACCESS"
-- tapOn: ".*Casey.*"
+- assertVisible: "Quick access"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Casey"
+    retryTapIfNoChange: true
 - assertVisible: "Share with OpenAI?"
 - scrollUntilVisible:
     element: "Allow sharing with OpenAI"
-- tapOn: "Allow sharing with OpenAI"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Allow sharing with OpenAI"
+    retryTapIfNoChange: true
 - assertVisible: "Message Casey..."
 - assertVisible: "Review or turn off OpenAI sharing"
-- tapOn: "Review or turn off OpenAI sharing"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Review or turn off OpenAI sharing"
+    retryTapIfNoChange: true
 - assertVisible: "Share with OpenAI?"
 - scrollUntilVisible:
     element: "Don't allow"
-- tapOn: "Don't allow"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Don't allow"
+    retryTapIfNoChange: true
 - assertVisible: "Casey is turned off"
 - tapOn: "Browse resources instead"
 - assertNotVisible: "Casey is turned off"

@@ -73,4 +73,4 @@ name: Signup then onboarding survey (validates pending-answer fix)
 - tapOn: ".*Get Started.*"
 - assertVisible: "You're all set!"
 - tapOn: ".*Explore FreePass.*"
-- assertVisible: "QUICK ACCESS"
+- assertVisible: "Quick access"

@@ -31,7 +31,8 @@ const CRISIS_PATTERNS = [
   /(hitting|beating|abusing|hurting)\s+me\b|abusive\s+(partner|relationship|home|boyfriend|girlfriend|husband|wife)/i,
 ];
 export function isCrisisMessage(text: string): boolean {
-  return CRISIS_PATTERNS.some((pattern) => pattern.test(text));
+  const normalized = text.normalize('NFKC').replace(/[’‘]/g, "'");
+  return CRISIS_PATTERNS.some((pattern) => pattern.test(normalized));
 }
 
 export type CaseyResource = {
@@ -45,6 +46,14 @@ export type CaseyDecision = {
   resource_ids: string[];
 };
 export type CaseyTurn = { role: 'user' | 'assistant'; content: string };
+
+// Locally handled crisis messages must not get sent to the model on
+// the next ordinary question. Also drop system notices and error messages.
+export function caseyHistory(messages: { role: 'bot' | 'user'; text: string; synthetic?: boolean }[]): CaseyTurn[] {
+  return messages.filter((m) => !m.synthetic && !(m.role === 'user' && isCrisisMessage(m.text)))
+    .slice(-CASEY_MAX_HISTORY)
+    .map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }));
+}
 
 export function deduplicateResources(resources: CaseyResource[]): CaseyResource[] {
   const seen = new Set<string>();
@@ -80,7 +89,7 @@ export function parseDecision(value: unknown, resources: CaseyResource[]): Casey
   if (!value || typeof value !== 'object') throw new Error('Invalid Casey decision');
   const d = value as CaseyDecision;
   if (!['clarify', 'recommend', 'no_match', 'boundary', 'crisis'].includes(d.action)
-    || !Object.prototype.hasOwnProperty.call(CASEY_QUESTIONS, d.question)
+    || typeof d.question !== 'string' || !Object.prototype.hasOwnProperty.call(CASEY_QUESTIONS, d.question)
     || !Array.isArray(d.resource_ids) || d.resource_ids.length > 3
     || new Set(d.resource_ids).size !== d.resource_ids.length
     || d.resource_ids.some((id) => typeof id !== 'string' || !resources.some((r) => r.id === id))

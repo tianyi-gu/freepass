@@ -42,6 +42,7 @@ export function useResources(categoryId?: string) {
     let query = supabase
       .from('resources')
       .select('*, category:resource_categories(name, icon)')
+      .eq('is_published', true)
       .order('name');
 
     if (categoryId) {
@@ -52,7 +53,7 @@ export function useResources(categoryId?: string) {
 
     if (err) {
       // Fallback: fetch resources without the category join
-      let fallback = supabase.from('resources').select('*').order('name');
+      let fallback = supabase.from('resources').select('*').eq('is_published', true).order('name');
       if (categoryId) fallback = fallback.eq('category_id', categoryId);
       const result = await fallback;
       data = result.data;
@@ -129,17 +130,24 @@ export function useResourceCategories() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [revision, refresh] = useState(0);
+  const refetch = () => refresh((r) => r + 1);
   useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
     supabase
       .from('resource_categories')
       .select('*')
       .order('sort_order')
       .then(({ data, error: err }) => {
+        if (cancelled) return;
         if (err) setError(err.message);
         setCategories(data ?? []);
         setLoading(false);
       });
-  }, []);
+    return () => { cancelled = true; };
+  }, [revision]);
 
-  return { categories, loading, error };
+  return { categories, loading, error, refetch };
 }

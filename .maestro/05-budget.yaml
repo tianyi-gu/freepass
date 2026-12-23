@@ -3,8 +3,11 @@ name: Budget tool records an expense
 ---
 - launchApp:
     clearState: true
-- assertVisible: "QUICK ACCESS"
-- tapOn: ".*Budget.*"
+- assertVisible: "Quick access"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Budget"
+    retryTapIfNoChange: true
 - tapOn: ".*Add.*"
 - assertVisible: "Add Expense"
 - tapOn: "0.00"

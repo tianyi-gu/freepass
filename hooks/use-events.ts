@@ -18,11 +18,16 @@ export function useEvents() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [revision, refresh] = useState(0);
+  const refetch = () => refresh((r) => r + 1);
   useEffect(() => {
+    setLoading(true);
+    setError(null);
     let cancelled = false;
     supabase
       .from('events')
       .select('*')
+      .eq('is_published', true)
       .order('event_date')
       .then(({ data, error: err }) => {
         if (cancelled) return;
@@ -31,9 +36,9 @@ export function useEvents() {
         setLoading(false);
       });
     return () => { cancelled = true; };
-  }, []);
+  }, [revision]);
 
-  return { events, loading, error };
+  return { events, loading, error, refetch };
 }
 
 export function useEvent(id: string) {
@@ -56,6 +61,7 @@ export function useEvent(id: string) {
     supabase
       .from('events')
       .select('*')
+      .eq('is_published', true)
       .eq('id', id)
       .maybeSingle()
       .then(({ data, error: err }) => {

@@ -3,8 +3,11 @@ name: Learning academy lists real courses
 ---
 - launchApp:
     clearState: true
-- assertVisible: "QUICK ACCESS"
-- tapOn: ".*Courses.*"
+- assertVisible: "Quick access"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Courses"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible:
       text: ".*Open Banzai lessons.*"

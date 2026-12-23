@@ -1,4 +1,5 @@
 import { DrawerActions } from '@react-navigation/native';
+import { StatusBar } from 'expo-status-bar';
 import { router, useNavigation } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,6 +30,7 @@ export function FreepassHeader({
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 8 }]}>
+      <StatusBar style="light" />
       <View style={styles.left}>
         {showMenu && (
           <Pressable
@@ -47,7 +49,7 @@ export function FreepassHeader({
         )}
       </View>
       <View style={styles.titleContainer}>
-        {showLogo && !title ? <FreepassLogo size={28} /> : null}
+        {showLogo && !title ? <FreepassLogo onNavy size={34} /> : null}
         {title ? <Text style={styles.titleText}>{title}</Text> : null}
       </View>
       <View style={styles.right}>{rightElement}</View>
@@ -74,7 +76,7 @@ export function FreepassHeaderWithTitle({
         )}
       </View>
       <View style={styles.titleCenter}>
-        <FreepassLogo size={24} />
+        <FreepassLogo onNavy size={28} />
       </View>
       <View style={styles.right}>{rightElement}</View>
     </View>
@@ -103,12 +105,12 @@ export function FreepassHeaderSimple({
   );
 }
 
-export function FreepassLogo({ size = 32 }: { size?: number }) {
+export function FreepassLogo({ size = 32, onNavy = false }: { onNavy?: boolean; size?: number }) {
   return (
     <View style={[styles.logo, { height: size }]}>
       <Text style={[styles.logoText, { fontSize: size * 0.6 }]}>
-        <Text style={{ color: FreepassColors.accentLight }}>f</Text>
-        <Text style={{ color: FreepassColors.accent }}>p</Text>
+        <Text style={{ color: onNavy ? FreepassColors.mint : FreepassColors.accentLight }}>f</Text>
+        <Text style={{ color: onNavy ? FreepassColors.white : FreepassColors.accent }}>p</Text>
       </Text>
     </View>
   );

@@ -3,8 +3,11 @@ name: Browse and search real resources
 ---
 - launchApp:
     clearState: true
-- assertVisible: "QUICK ACCESS"
-- tapOn: ".*Resources.*"
+- assertVisible: "Quick access"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Resources"
+    retryTapIfNoChange: true
 - assertVisible: "Below are services in the FreePass directory."
 - tapOn: "Search Resources..."
 - inputText: "legal"

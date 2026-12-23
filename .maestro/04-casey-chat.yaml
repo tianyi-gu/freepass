@@ -3,8 +3,11 @@ name: Casey AI replies to a housing question
 ---
 - launchApp:
     clearState: true
-- assertVisible: "QUICK ACCESS"
-- tapOn: ".*Casey.*"
+- assertVisible: "Quick access"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Casey"
+    retryTapIfNoChange: true
 # The AI data-sharing decision is persisted per device, so make the
 # precondition deterministic whatever state a previous run (or manual
 # testing) left behind:

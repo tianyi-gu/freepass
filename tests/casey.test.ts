@@ -106,3 +106,17 @@ test('an unfinished request body cannot outlive the request deadline', async () 
     assert.deepEqual(await response.json(), { error: 'timed_out' });
   } finally { clearTimeout(keepAlive); }
 });
+
+test('edge handler also excludes local crisis messages from a later chat', async () => {
+  const h = harness();
+  await h.request({ history: [{ role: 'user', content: 'I want to hurt myself' }] });
+  const body = h.requests.find((request) => request.url.endsWith('/responses'))!.body;
+  assert.doesNotMatch(JSON.stringify(body), /I want to hurt myself/);
+});
+
+test('reject non-string actions before quota or provider requests', async () => {
+  const h = harness();
+  assert.equal((await h.request({ action: ['chat'] })).status, 400);
+  assert.equal(h.requests.length, 0);
+  assert.throws(() => parseDecision({ ...recommendation, question: ['housing'] }, resources));
+});

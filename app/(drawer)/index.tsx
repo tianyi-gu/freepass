@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { FreepassHeader, FreepassLogo } from '@/components/freepass-header';
+import { FreepassHeader } from '@/components/freepass-header';
 import { FreepassTabBar } from '@/components/freepass-tab-bar';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { FreepassColors } from '@/constants/theme';
@@ -21,6 +21,7 @@ function QuickActionBtn({
 }) {
   return (
     <Pressable
+      accessibilityRole="button" accessibilityLabel={label}
       style={[styles.quickBtn, accent && styles.quickBtnAccent]}
       onPress={onPress}
       android_ripple={{ color: FreepassColors.lightGray }}>
@@ -67,61 +68,48 @@ function FeatureCard({
 
 export default function HomeScreen() {
   const { user } = useUser();
+  const { width } = useWindowDimensions();
   const documentsUserId = user && !user.isGuest ? user.id : null;
-  const { documents } = useDocuments(documentsUserId);
-  const showDocumentsPrompt = !!documentsUserId && documents.length === 0;
+  const { documents, isLoading: documentsLoading, loadError } = useDocuments(documentsUserId);
+  const showDocumentsPrompt = !!documentsUserId && !documentsLoading && !loadError && documents.length === 0;
 
   return (
     <View style={styles.container}>
-      <FreepassHeader showLogo showMenu showBack={false} />
+      <FreepassHeader title="Philadelphia" showMenu />
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 
         {/* Hero */}
         <View>
           <Image
             source={require('@/assets/images/hero-crowd.png')}
-            style={styles.heroImage}
+            style={{ width: '100%', height: Math.min(240, Math.round(width * 0.38)) }}
             resizeMode="cover"
           />
           <View style={styles.heroContent}>
-            <View style={styles.heroTitleRow}>
-              <View style={styles.heroTitleText}>
-                <Text style={styles.heroSupporter}>Supported by The Fountain Fund</Text>
-                <Text style={styles.heroPhiladelphia}>Philadelphia</Text>
-              </View>
-              <View style={styles.heroLogoBox}>
-                <FreepassLogo size={56} />
-              </View>
-            </View>
-            <Text style={styles.heroFreePass}>FreePass</Text>
+            <Text accessibilityRole="header" style={styles.heroFreePass}>FreePass</Text>
             <Text style={styles.heroSubline}>
-              {user ? `Welcome back, ${user.displayName || 'there'}!` : 'Your free resource guide for reentry in Philadelphia'}
+              {user && !user.isGuest ? `Welcome back, ${user.displayName || 'there'}!` : 'Find housing, work and support as you return home to Philadelphia.'}
             </Text>
             {!user && (
-              <Pressable
-                style={styles.heroSignUpButton}
-                onPress={() => router.push('/signup' as never)}>
-                <IconSymbol name="plus" size={16} color={FreepassColors.white} />
-                <Text style={styles.heroSignUpText}>CREATE FREE ACCOUNT</Text>
-              </Pressable>
+              <View style={styles.actions}>
+                <Pressable
+                  accessibilityRole="button" accessibilityLabel="Create free account"
+                  style={styles.heroSignUpButton}
+                  onPress={() => router.push('/signup' as never)}>
+                  <Text style={styles.heroSignUpText}>Create free account</Text>
+                </Pressable>
+                <Pressable accessibilityRole="button" style={styles.loginButton}
+                  onPress={() => router.push('/signup?mode=login' as never)}>
+                  <Text style={styles.loginText}>Log in</Text>
+                </Pressable>
+              </View>
             )}
+            <Text style={styles.heroSupporter}>Supported by The Fountain Fund</Text>
           </View>
         </View>
 
         {/* Body */}
         <View style={styles.body}>
-
-          {/* Greeting card for logged-in users */}
-          {user && !user.isGuest && (
-            <View style={styles.greetingCard}>
-              <View style={styles.greetingAccent} />
-              <View style={styles.greetingContent}>
-                <Text style={styles.greetingName}>Hello, {user.displayName || 'there'}!</Text>
-                <Text style={styles.greetingSubtext}>Ready to find your next resource?</Text>
-              </View>
-              <IconSymbol name="hand.wave.fill" size={28} color={FreepassColors.accentLight} />
-            </View>
-          )}
 
           {/* Document prompt */}
           {showDocumentsPrompt && (
@@ -145,7 +133,7 @@ export default function HomeScreen() {
           )}
 
           {/* Quick access grid */}
-          <Text style={styles.sectionLabel}>QUICK ACCESS</Text>
+          <Text style={styles.sectionLabel}>Quick access</Text>
           <View style={styles.quickGrid}>
             <QuickActionBtn icon="magnifyingglass" label="Resources" onPress={() => router.push('/quick-list' as never)} />
             <QuickActionBtn icon="location.fill" label="Near Me" onPress={() => router.push('/map-view' as never)} accent />
@@ -154,13 +142,13 @@ export default function HomeScreen() {
           </View>
 
           {/* Feature cards */}
-          <Text style={styles.sectionLabel}>EXPLORE</Text>
+          <Text style={styles.sectionLabel}>Explore</Text>
 
           <FeatureCard
             label="RESOURCES"
-            title="Search Our Database"
+            title="Find local services"
             body="Housing, employment, legal aid, mental health, and more — all in one place to help you navigate reentry with confidence."
-            btnText="SEARCH DATABASE"
+            btnText="Browse resources"
             btnIcon="magnifyingglass"
             onPress={() => router.push('/quick-list' as never)}
           />
@@ -230,91 +218,23 @@ const styles = StyleSheet.create({
   scrollContent: { paddingBottom: 32 },
 
   // Hero
-  heroImage: { width: '100%', height: 220 },
-  heroContent: {
-    backgroundColor: FreepassColors.primary,
-    padding: 24,
-    paddingBottom: 28,
-  },
-  heroTitleRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 2,
-  },
-  heroTitleText: { flex: 1 },
-  heroLogoBox: {
-    width: 64,
-    height: 64,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 16,
-  },
-  heroSupporter: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: FreepassColors.accentLight,
-    letterSpacing: 0.5,
-    marginBottom: 2,
-  },
-  heroPhiladelphia: { fontSize: 22, fontWeight: '700', color: 'rgba(255,255,255,0.8)' },
-  heroFreePass: {
-    fontSize: 44,
-    fontWeight: '800',
-    color: FreepassColors.white,
-    letterSpacing: -1,
-    marginBottom: 4,
-  },
-  heroSubline: {
-    fontSize: 15,
-    color: FreepassColors.accentLight,
-    fontWeight: '500',
-    marginBottom: 16,
-  },
+  heroContent: { backgroundColor: FreepassColors.primary, paddingHorizontal: 22, paddingVertical: 18 },
+  heroSupporter: { color: '#BBDBEF', fontSize: 13, marginTop: 14 },
+  heroFreePass: { color: FreepassColors.white, fontSize: 38, fontWeight: '800', letterSpacing: -1 },
+  heroSubline: { color: FreepassColors.white, fontSize: 17, lineHeight: 23, marginTop: 4, maxWidth: 520 },
+  actions: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 16 },
   heroSignUpButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: FreepassColors.accent,
-    paddingVertical: 13,
-    paddingHorizontal: 28,
-    borderRadius: 100,
-    alignSelf: 'flex-start',
+    backgroundColor: FreepassColors.mint, paddingVertical: 13, paddingHorizontal: 20,
+    borderRadius: 12, minHeight: 46,
   },
-  heroSignUpText: { fontSize: 14, fontWeight: '700', color: FreepassColors.white },
-
-  // Body
-  body: { padding: 16, gap: 8 },
+  heroSignUpText: { fontSize: 16, fontWeight: '700', color: FreepassColors.primaryDark },
+  loginButton: { paddingVertical: 13, paddingHorizontal: 14, minHeight: 46 },
+  loginText: { color: FreepassColors.white, fontSize: 16, fontWeight: '700' },
+  body: { padding: 18, gap: 8 },
   sectionLabel: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: FreepassColors.textSecondary,
-    letterSpacing: 1.2,
-    marginTop: 8,
-    marginBottom: 10,
-    marginLeft: 2,
+    fontSize: 21, fontWeight: '700', color: FreepassColors.primaryDark,
+    marginTop: 4, marginBottom: 6,
   },
-
-  // Greeting card
-  greetingCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: FreepassColors.white,
-    borderRadius: 16,
-    overflow: 'hidden',
-    ...CARD_SHADOW,
-  },
-  greetingAccent: {
-    width: 5,
-    alignSelf: 'stretch',
-    backgroundColor: FreepassColors.accent,
-  },
-  greetingContent: { flex: 1, padding: 14 },
-  greetingName: { fontSize: 18, fontWeight: '800', color: FreepassColors.text },
-  greetingSubtext: { fontSize: 13, color: FreepassColors.textSecondary, marginTop: 2 },
 
   // Document prompt
   docPromptCard: {
@@ -357,12 +277,13 @@ const styles = StyleSheet.create({
   },
   quickBtn: {
     width: '47.5%',
+    flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     backgroundColor: FreepassColors.white,
     borderRadius: 14,
-    padding: 14,
+    padding: 12,
     ...CARD_SHADOW,
   },
   quickBtnAccent: {

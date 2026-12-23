@@ -9,7 +9,8 @@ import { Platform } from 'react-native';
 export const FreepassColors = {
   primary: '#1A3A5C',       // Dark navy blue - headers, primary buttons
   primaryDark: '#122945',    // Deeper navy - modals, secondary areas
-  accent: '#2E8540',         // Fountain Fund green - accent, primary actions
+  mint: '#A0EFC1',
+  accent: '#24753A',         // Fountain Fund green - accent, primary actions
   accentLight: '#4CAF50',    // Lighter green - highlights, CTAs
   destructive: '#C0392B',    // Red - delete actions
   white: '#FFFFFF',

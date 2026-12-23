@@ -3,24 +3,15 @@ import { Session } from '@supabase/supabase-js';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { AI_CONSENT_STORAGE_KEY } from '@/constants/ai-consent';
+import {
+  claimPendingSurvey, ensureProfile, GUEST_OWNER, PENDING_ONBOARDING_KEY,
+  PENDING_OWNER_KEY, PENDING_SURVEY_KEY,
+} from '@/lib/account-sync';
 import { withTimeout } from '@/lib/network';
 import { supabase } from '@/lib/supabase';
 import { cancelCaseyRequests } from '@/lib/casey-client';
 
 const GUEST_STORAGE_KEY = '@freepass_guest';
-// Survey answers collected before the user has an authenticated session
-// (email confirmation pending, or guest browsing). Flushed to Supabase on
-// the first sign-in — without this, answers given right after signup are
-// lost because writes require an authenticated session under RLS.
-const PENDING_SURVEY_KEY = '@freepass_pending_survey';
-const PENDING_ONBOARDING_KEY = '@freepass_pending_onboarding_complete';
-// The auth user id the pending data belongs to (known at signup time even
-// without a session), or 'guest' while the answers belong to a guest browsing
-// session. Guards against a different account logging in on a shared device
-// and absorbing someone else's answers.
-const PENDING_OWNER_KEY = '@freepass_pending_owner';
-const GUEST_OWNER = 'guest';
-
 // Everything FreePass keeps on-device for a person. Cleared on logout and
 // account deletion so nothing carries over to the next user of a shared phone.
 const LOCAL_DATA_KEYS = [
@@ -82,7 +73,7 @@ function normalizeSurveyAnswers(
 
 function sessionToProfile(
   session: Session,
-  profile?: { display_name?: string; onboarding_complete?: boolean; is_staff?: boolean },
+  profile?: { display_name?: string | null; onboarding_complete?: boolean; is_staff?: boolean },
   surveyAnswers: Record<string, string | string[]> = {},
 ): UserProfile {
   return {
@@ -168,22 +159,24 @@ async function flushPendingLocalData(userId: string): Promise<void> {
 // Fetch the profile + survey answers for a session and assemble a UserProfile.
 // Uses maybeSingle() so a brand-new user without a profile row doesn't error.
 async function buildProfileFromSession(session: Session): Promise<UserProfile> {
-  // Sync any answers collected before this session existed, so the
-  // fetch below already sees them.
-  await flushPendingLocalData(session.user.id);
+  const { id, email, user_metadata } = session.user;
+  const read = () => supabase.from('profiles')
+    .select('display_name, onboarding_complete, is_staff').eq('id', id).maybeSingle();
+  const profile = await ensureProfile(read, () => supabase.from('profiles').upsert({
+    id, email, display_name: typeof user_metadata?.display_name === 'string'
+      ? user_metadata.display_name : email?.split('@')[0],
+  }, { onConflict: 'id', ignoreDuplicates: true }));
 
-  const [{ data: profile }, { data: surveyAnswers }] = await Promise.all([
-    supabase
-      .from('profiles')
-      .select('display_name, onboarding_complete, is_staff')
-      .eq('id', session.user.id)
-      .maybeSingle(),
-    supabase
-      .from('survey_answers')
-      .select('question_id, answer')
-      .eq('user_id', session.user.id),
+  // Survey rows reference profiles. Repair first, then sync, and re-read
+  // completion if a pending survey could have changed it.
+  const hadPending = (await AsyncStorage.getItem(PENDING_OWNER_KEY)) === id;
+  if (hadPending) await flushPendingLocalData(id);
+  const [{ data: surveyAnswers, error }, refreshed] = await Promise.all([
+    supabase.from('survey_answers').select('question_id, answer').eq('user_id', id),
+    hadPending ? read() : null,
   ]);
-  return sessionToProfile(session, profile ?? undefined, normalizeSurveyAnswers(surveyAnswers));
+  if (error) throw error;
+  return sessionToProfile(session, refreshed?.data ?? profile, normalizeSurveyAnswers(surveyAnswers));
 }
 
 export function UserProvider({ children }: { children: ReactNode }) {
@@ -300,35 +293,10 @@ export function UserProvider({ children }: { children: ReactNode }) {
       throw new Error('already registered');
     }
 
-    // Update profile with zip code if provided. Without a session (email
-    // confirmation pending) RLS blocks the write, so stash it for the
-    // post-confirmation sign-in instead.
-    if (zipCode && data.user) {
-      if (data.session) {
-        await supabase
-          .from('profiles')
-          .update({ zip_code: zipCode })
-          .eq('id', data.user.id);
-      } else {
-        await stashPendingAnswers({ zip_code: zipCode });
-      }
-    }
-
-    // Claim any pre-session survey data (including answers given while
-    // browsing as a guest) for this new account, so it can only ever sync
-    // into this account.
     if (data.user) {
-      try {
-        await AsyncStorage.setItem(PENDING_OWNER_KEY, data.user.id);
-      } catch (err) {
-        if (__DEV__) console.error('[UserContext] pending owner stash failed:', err);
-      }
-      // With email confirmation disabled a session exists immediately, and
-      // the auth-change flush may have already run before the owner tag was
-      // written — flush explicitly now that it is.
-      if (data.session) {
-        await flushPendingLocalData(data.user.id);
-      }
+      await claimPendingSurvey(AsyncStorage, data.user.id);
+      if (zipCode) await stashPendingAnswers({ zip_code: zipCode });
+      if (data.session) await flushPendingLocalData(data.user.id);
     }
 
     // If email confirmation is required, the session will be null.
@@ -423,7 +391,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   const completeOnboarding = useCallback(async () => {
-    if (!user) {
+    if (!user || user.isGuest) {
       // Signed up but not signed in yet — record completion locally and
       // sync it on the first sign-in.
       try {

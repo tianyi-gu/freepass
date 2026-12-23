@@ -3,20 +3,35 @@ name: Casey consent can be declined, enabled, and revoked
 ---
 - launchApp:
     clearState: true
-- assertVisible: "QUICK ACCESS"
-- tapOn: ".*Casey.*"
+- assertVisible: "Quick access"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Casey"
+    retryTapIfNoChange: true
 - assertVisible: "Share with OpenAI?"
 - scrollUntilVisible:
     element: "Don't allow"
-- tapOn: "Don't allow"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Don't allow"
+    retryTapIfNoChange: true
 - assertVisible: "Casey is turned off"
 - assertNotVisible: "Message Casey..."
-- tapOn: "Review the AI notice and turn on Casey"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Review the AI notice and turn on Casey"
+    retryTapIfNoChange: true
 - scrollUntilVisible:
     element: "Allow sharing with OpenAI"
-- tapOn: "Allow sharing with OpenAI"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Allow sharing with OpenAI"
+    retryTapIfNoChange: true
 - assertVisible: "Message Casey..."
-- tapOn: "Open menu"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Open menu"
+    retryTapIfNoChange: true
 - tapOn:
     text: ".*Account.*"
     index: 0
@@ -25,7 +40,10 @@ name: Casey consent can be declined, enabled, and revoked
 - tapOn: "Casey AI data sharing, currently On"
 - tapOn: "Turn Off"
 - assertVisible: "Casey AI data sharing, currently Off"
-- tapOn: "Open menu"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Open menu"
+    retryTapIfNoChange: true
 - tapOn: ".*Casey.*AI Assistant.*"
 - assertVisible: "Casey is turned off"
 - assertNotVisible: "Message Casey..."
