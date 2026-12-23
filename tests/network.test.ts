@@ -13,3 +13,12 @@ test('session deadlines preserve successful results and credential errors', asyn
   await assert.rejects(withTimeout(Promise.reject(error), 100), (actual) => actual === error);
   assert.match(friendlyErrorMessage(error), /don't match/i);
 });
+
+test('email delivery failures offer a retry and guest access without exposing provider details', () => {
+  for (const kind of ['confirmation', 'recovery', 'password reset']) {
+    const text = friendlyErrorMessage(new Error(`Error sending ${kind} email: SMTP 535`));
+    assert.match(text, /try again later/i);
+    assert.match(text, /guest/i);
+    assert.doesNotMatch(text, /SMTP|535/);
+  }
+});

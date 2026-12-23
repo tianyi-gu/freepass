@@ -111,6 +111,9 @@ export function friendlyErrorMessage(err: unknown, fallback = 'Something went wr
   if (/invalid login credentials/i.test(message)) {
     return "That email and password don't match. Please check them and try again.";
   }
+  if (/error sending (?:confirmation|recovery|password reset|magic link) (?:e-?mail|message)/i.test(message)) {
+    return "FreePass couldn't send your email. Please try again later. You can still browse resources as a guest.";
+  }
   if (/email not confirmed/i.test(message)) {
     return 'Please confirm your email first. Check your inbox (and spam folder) for the link we sent you.';
   }
