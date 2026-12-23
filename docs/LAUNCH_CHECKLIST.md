@@ -2,6 +2,9 @@
 
 See the [live December 22 review check](audit/REVIEW_2026-12-22.md). Build 15 remains rejected under 3.2.1(viii). All previous TestFlight builds have expired.
 
+- [ ] Restore authentication email delivery. A live signup failed on December 22. Keep confirmation enabled and verify signup, resend, confirmation, password reset and login with a disposable address. The scheduled health check verifies configuration only.
+- [x] Deploy Casey v3 and check voice, consent, routing and signed-in recommendations against published resources.
+- [x] Apply the website corrections and PA CareerLink West map pin. Confirmed all 102 published listings have map coordinates and at least one contact method.
 - [ ] Account Holder reviews the updated Apple agreement and restores submission access.
 - [ ] Confirm the appropriate enrollment and domain requirements with App Review given Mike’s ownership and the external lender.
 - [ ] Confirm contact, publish the corrected policy and a dedicated FreePass support page, and verify domain control.

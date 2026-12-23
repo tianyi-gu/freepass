@@ -1,6 +1,10 @@
 # FreePass authentication email
 
-Updated September 17, 2026. The dedicated Gmail account **freepassnotifications@gmail.com** is created, SMS two-step verification is enabled, and the **FreePass Supabase SMTP** app password is configured in Supabase. No authenticator app was installed or enrolled. SMTP and IMAP authentication passed with certificate verification enabled. Settings were reloaded from Supabase and confirmed enabled with the correct sender, host and port. All **12 live delivery/authentication assertions passed**; the synthetic account was deleted. Evidence is in `.context/audit/gmail-auth-delivery.json`.
+**December 22, 2026 update.** A production signup failed while sending the confirmation email. The SMTP server rejected authentication. Keep email confirmation enabled. Revalidate the dedicated sender and complete the delivery checks below before release. The successful September checks are historical.
+
+## September 17, 2026 setup
+
+The dedicated Gmail account **freepassnotifications@gmail.com** is created, SMS two-step verification is enabled, and the **FreePass Supabase SMTP** app password is configured in Supabase. No authenticator app was installed or enrolled. SMTP and IMAP authentication passed with certificate verification enabled. Settings were reloaded from Supabase and confirmed enabled with the correct sender, host and port. All **12 live delivery/authentication assertions passed**; the synthetic account was deleted. Evidence is in `.context/audit/gmail-auth-delivery.json`.
 
 ## Configuration and account access
 
