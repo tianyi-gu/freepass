@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { FreepassHeader } from '@/components/freepass-header';
@@ -31,43 +30,24 @@ export default function MoneySmartScreen() {
       <FreepassHeader title="Money Smart" showBack showLogo={false} />
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.fundLabel}>THE FOUNTAIN FUND</Text>
+          <Text style={styles.fundLabel}>FREEPASS</Text>
           <Text style={styles.title}>Learning Academy</Text>
-          <Text style={styles.subtitle}>Money Smart Process</Text>
+          <Text style={styles.subtitle}>FDIC Money Smart</Text>
           <Text style={styles.body}>
-            The Fountain Fund may ask loan participants to complete an FDIC Money Smart course as
-            part of the loan process. Check with Fountain Fund staff about what applies to your
-            application — and either way, these free courses are a great way to build financial
-            skills.
+            Choose a topic below to practice everyday money skills. Lessons open on the FDIC website.
           </Text>
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Step by Step Explanation:</Text>
+          <Text style={styles.sectionTitle}>Getting a certificate</Text>
           <Text style={styles.body}>
-            To obtain a certificate, a user account must be created on the FDIC website. This can be started by going
-            here:
+            Create an account on the FDIC website if you want to earn a certificate.
           </Text>
           <Pressable
             style={styles.ctaBtn}
             onPress={() => openWebUrl(FDIC_CATALOG_URL)}
             android_ripple={{ color: FreepassColors.primaryDark }}>
             <Text style={styles.ctaText}>OPEN FDIC MONEY SMART</Text>
-          </Pressable>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Choosing a Course:</Text>
-          <Text style={styles.body}>
-            The FDIC offers a range of Money Smart courses — the topics below are common ones.
-            Pick whichever is most relevant to your situation. The buttons open the FDIC Money Smart site,
-            where you can find each course and the current full list.
-          </Text>
-          <Pressable
-            style={styles.ctaBtn}
-            onPress={() => router.push('/loan-inquiry' as never)}
-            android_ripple={{ color: FreepassColors.primaryDark }}>
-            <Text style={styles.ctaText}>LOAN INQUIRY PROCESS</Text>
           </Pressable>
         </View>
 
@@ -94,12 +74,6 @@ export default function MoneySmartScreen() {
           </Pressable>
         </View>
 
-        <Pressable
-          style={styles.finalBtn}
-          onPress={() => router.push('/loan-inquiry' as never)}
-          android_ripple={{ color: FreepassColors.primaryDark }}>
-          <Text style={styles.ctaText}>INQUIRE ABOUT A LOAN</Text>
-        </Pressable>
       </ScrollView>
     </View>
   );
@@ -185,12 +159,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: FreepassColors.accentLight,
     lineHeight: 20,
-  },
-  finalBtn: {
-    backgroundColor: FreepassColors.primaryDark,
-    paddingVertical: 16,
-    borderRadius: 10,
-    alignItems: 'center',
-    marginTop: 24,
   },
 });

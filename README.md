@@ -1,7 +1,7 @@
 # FreePass
 
-**FreePass** is a free iOS app from [The Fountain Fund](https://www.fountainfund.org/)
-that helps people returning from incarceration find support in Philadelphia:
+Michael Butler independently owns **FreePass**, with support from [The Fountain Fund](https://www.fountainfund.org/).
+This free iOS app helps people returning from incarceration find support in Philadelphia:
 a directory of 100+ local organizations (housing, employment, legal aid,
 health care, food), an AI assistant ("Casey"), community Q&A and message
 board, a private document vault, events, financial education courses, and a

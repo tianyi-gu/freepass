@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { openPrivacyPolicy } from '@/components/ai-consent-notice';
 import { FreepassHeader } from '@/components/freepass-header';
@@ -9,8 +9,9 @@ import { FreepassColors } from '@/constants/theme';
 import { useAiConsent } from '@/contexts/ai-consent-context';
 import { useUser } from '@/contexts/user-context';
 import { useDocuments } from '@/hooks/use-documents';
+import { openEmail } from '@/lib/links';
 
-const SUPPORT_URL = 'https://www.fountainfund.org/';
+const SUPPORT_EMAIL = 'mbutler@fountainfund.org';
 
 // Privacy controls shown to guests and signed-in users alike: the Casey AI
 // data-sharing consent can be reviewed/revoked here (App Review 5.1.1(i)),
@@ -68,6 +69,27 @@ function PrivacySection() {
   );
 }
 
+function SupportSection() {
+  return (
+    <View style={styles.section}>
+      <Text style={styles.sectionTitle}>FreePass support</Text>
+      <Text style={styles.sectionNote}>
+        Michael Butler owns FreePass. The Fountain Fund supports the project.
+      </Text>
+      <Pressable
+        style={styles.menuRow}
+        accessibilityRole="link"
+        accessibilityLabel={`Email FreePass support at ${SUPPORT_EMAIL}`}
+        onPress={() => openEmail(SUPPORT_EMAIL)}
+        android_ripple={{ color: FreepassColors.lightGray }}>
+        <IconSymbol name="envelope.fill" size={22} color={FreepassColors.primary} />
+        <Text selectable style={styles.menuLabel}>{SUPPORT_EMAIL}</Text>
+        <IconSymbol name="chevron.right" size={20} color={FreepassColors.textSecondary} />
+      </Pressable>
+    </View>
+  );
+}
+
 export default function AccountScreen() {
   const { user, logOut, deleteAccount } = useUser();
   const documentsUserId = user && !user.isGuest ? user.id : null;
@@ -98,7 +120,7 @@ export default function AccountScreen() {
             } catch (err: any) {
               Alert.alert(
                 'Could not delete account',
-                err?.message || 'Something went wrong. Please try again, or contact The Fountain Fund for help.',
+                err?.message || 'Something went wrong. Please try again, or contact FreePass support for help.',
               );
             } finally {
               setDeleting(false);
@@ -159,6 +181,7 @@ export default function AccountScreen() {
           </View>
 
           <PrivacySection />
+          <SupportSection />
         </ScrollView>
       </View>
     );
@@ -261,18 +284,7 @@ export default function AccountScreen() {
         )}
 
         <PrivacySection />
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Support</Text>
-          <Pressable
-            style={styles.menuRow}
-            onPress={() => Linking.openURL(SUPPORT_URL).catch(() => {})}
-            android_ripple={{ color: FreepassColors.lightGray }}>
-            <IconSymbol name="envelope.fill" size={22} color={FreepassColors.primary} />
-            <Text style={styles.menuLabel}>Contact The Fountain Fund</Text>
-            <IconSymbol name="chevron.right" size={20} color={FreepassColors.textSecondary} />
-          </Pressable>
-        </View>
+        <SupportSection />
 
         <Pressable style={styles.logoutBtn} onPress={handleLogOut} android_ripple={{ color: FreepassColors.lightGray }}>
           <IconSymbol name="person.fill" size={20} color={FreepassColors.destructive} />

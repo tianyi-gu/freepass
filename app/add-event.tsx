@@ -101,7 +101,7 @@ export default function AddEventScreen() {
         />
         <InputField
           label="Location Name"
-          placeholder="e.g. Fountain Fund Office"
+          placeholder="e.g. Community center"
           value={form.location}
           onChangeText={(v) => updateField('location', v)}
         />

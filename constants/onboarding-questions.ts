@@ -145,7 +145,7 @@ export const ONBOARDING_STEPS: SurveyStep[] = [
           'Opening a bank account',
           'Managing debt',
           'Budgeting',
-          'Getting a loan',
+          'Understanding credit reports',
           'None right now',
         ],
         allowSkip: true,

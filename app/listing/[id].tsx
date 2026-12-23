@@ -66,7 +66,13 @@ export default function ListingScreen() {
           <Text style={styles.companyName}>{resource.name}</Text>
           {resource.address && <Text style={styles.detail}>{resource.address}{resource.city ? `, ${resource.city}` : ''}</Text>}
           {resource.phone && <Text style={styles.detail}>{resource.phone}</Text>}
-          {resource.description && <Text style={styles.description}>{resource.description}</Text>}
+          {resource.description && (
+            <Text style={styles.description}>
+              {/\b(we|our|us)\b/i.test(resource.description)
+                ? `${resource.name} says, “${resource.description.trim()}”`
+                : resource.description}
+            </Text>
+          )}
           {resource.last_verified ? (
             <View style={styles.verifiedBadge}>
               <IconSymbol name="checkmark.seal.fill" size={14} color={FreepassColors.accent} />

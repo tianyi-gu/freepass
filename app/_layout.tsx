@@ -50,9 +50,7 @@ function SessionStack() {
         <Stack.Screen name="staff-view" />
         <Stack.Screen name="resource-types" />
         <Stack.Screen name="add-resource" />
-        <Stack.Screen name="fountain-fund" />
         <Stack.Screen name="money-smart" />
-        <Stack.Screen name="loan-inquiry" />
         <Stack.Screen name="course/[id]" />
         <Stack.Screen name="listing-draft/[id]" />
         <Stack.Screen name="signup" />

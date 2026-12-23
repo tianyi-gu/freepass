@@ -1,4 +1,10 @@
-# FreePass production audit — current status September 22, 2026
+# FreePass production audit
+
+The [December 22 App Store Connect check](audit/REVIEW_2026-12-22.md) supersedes earlier launch guidance. The five non-billable health probes passed on December 22. No live model request was made.
+
+## Historical record through September 24, 2026
+
+**September 24 update: build 15 is REJECTED under 3.2.1(viii) for loan-service domain/account affiliation.** See the [current rejection audit](audit/LOAN_DOMAIN_REJECTION_2026-09-24.md). Legal enrollment and real Foundation-domain website/account access must be resolved before another submission. The September 22 paragraph and earlier audit below are historical. No public release has occurred.
 
 **Build 14 was rejected on September 21 for AI privacy disclosure/permission (5.1.1(i), 5.1.2(i)); it is not awaiting approval.** **Build 15 was resubmitted September 22 at 06:01 UTC and is WAITING_FOR_REVIEW**, with the revised disclosure, permission controls, live policy and native consent evidence. [The September 22 rejection audit](audit/PRIVACY_REJECTION_2026-09-22.md) and [launch checklist](LAUNCH_CHECKLIST.md) are the current release records.
 

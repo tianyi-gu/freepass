@@ -1,0 +1,16 @@
+appId: org.thefountainfund.freepass.app
+name: FreePass guest attribution and support
+---
+- launchApp
+- extendedWaitUntil:
+    visible: ".*Supported by The Fountain Fund.*"
+    timeout: 20000
+- assertVisible: "FreePass"
+- tapOn: "Open menu"
+- tapOn:
+    text: ".*Account.*"
+    index: 0
+- scrollUntilVisible:
+    element: ".*Email FreePass support at mbutler@fountainfund.org.*"
+- assertVisible: ".*Michael Butler owns FreePass.*"
+- assertVisible: "Read the privacy policy"

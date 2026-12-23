@@ -1,7 +1,9 @@
 # FreePass Privacy Policy
 
-**Updated:** September 22, 2026
-**Contact:** tianyi@asterialabs.ai (FreePass app team, on behalf of The Fountain Fund)
+**Updated:** December 22, 2026
+**FreePass owner and privacy contact:** Michael Butler, mbutler@fountainfund.org
+
+Michael Butler independently owns FreePass. The Fountain Fund supports the project. It does not own or operate FreePass.
 
 FreePass helps people returning from incarceration find resources, events, education, and support in Philadelphia. This policy explains what the app collects, why, who receives it, and your choices.
 

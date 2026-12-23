@@ -6,7 +6,6 @@ import { LoadError } from '@/components/load-error';
 import { FreepassHeader } from '@/components/freepass-header';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { FreepassColors } from '@/constants/theme';
-import { courseLink } from '@/lib/course-content';
 import { openWebUrl } from '@/lib/links';
 import { supabase } from '@/lib/supabase';
 

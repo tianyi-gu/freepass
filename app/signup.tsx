@@ -180,7 +180,7 @@ export default function SignupScreen() {
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={Keyboard.dismiss}>
         <View style={styles.branding}>
-          <Text style={styles.subtitle}>The Fountain Fund Philadelphia</Text>
+          <Text style={styles.subtitle}>Philadelphia reentry resources</Text>
           <FreepassLogo size={48} />
           <Text style={styles.title}>FreePass</Text>
         </View>
@@ -188,8 +188,7 @@ export default function SignupScreen() {
         {mode === 'welcome' && (
           <>
             <Text style={styles.welcomeText}>
-              Welcome to your comprehensive resource portal – designed to empower the successful
-              reentry journey in Philadelphia and expanding areas.
+              Find local services, save resources, and connect with others returning home to Philadelphia.
             </Text>
 
             <Text style={styles.encourageText}>

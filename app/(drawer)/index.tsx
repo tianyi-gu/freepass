@@ -86,7 +86,7 @@ export default function HomeScreen() {
           <View style={styles.heroContent}>
             <View style={styles.heroTitleRow}>
               <View style={styles.heroTitleText}>
-                <Text style={styles.heroFountainFund}>The Fountain Fund</Text>
+                <Text style={styles.heroSupporter}>Supported by The Fountain Fund</Text>
                 <Text style={styles.heroPhiladelphia}>Philadelphia</Text>
               </View>
               <View style={styles.heroLogoBox}>
@@ -168,7 +168,7 @@ export default function HomeScreen() {
           <FeatureCard
             label="FINANCIAL LITERACY"
             title="Learning Academy"
-            body="Access Fountain Fund courses on financial stability, credit building, and academic opportunities — designed for your journey."
+            body="Practice budgeting, learn how credit works, and explore free courses at your own pace."
             btnText="ACCESS LEARNING ACADEMY"
             btnIcon="play.rectangle.fill"
             onPress={() => router.replace('/(drawer)/learning-academy' as never)}
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginLeft: 16,
   },
-  heroFountainFund: {
+  heroSupporter: {
     fontSize: 13,
     fontWeight: '600',
     color: FreepassColors.accentLight,

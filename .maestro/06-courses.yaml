@@ -7,5 +7,12 @@ name: Learning academy lists real courses
 - tapOn: ".*Courses.*"
 - extendedWaitUntil:
     visible:
-      text: ".*Financial.*"
+      text: ".*Open Banzai lessons.*"
     timeout: 15000
+- assertNotVisible: ".*LOAN INQUIRY.*"
+- scrollUntilVisible:
+    element: "Explore Money Smart"
+- tapOn: "Explore Money Smart"
+- assertVisible: "FDIC Money Smart"
+- assertVisible: "OPEN FDIC MONEY SMART"
+- assertNotVisible: ".*INQUIRE ABOUT A LOAN.*"

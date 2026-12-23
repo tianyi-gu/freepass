@@ -52,52 +52,22 @@ export default function LearningAcademyScreen() {
           <IconSymbol name="book.fill" size={48} color={FreepassColors.accentLight} />
         </View>
 
-        <Text style={styles.fundLabel}>THE FOUNTAIN FUND</Text>
-        <Text style={styles.title}>About the Learning Academy</Text>
+        <Text style={styles.fundLabel}>FREEPASS</Text>
+        <Text style={styles.title}>Learning Academy</Text>
         <Text style={styles.body}>
-          The Fountain Fund increases economic opportunities for formerly incarcerated people to improve their lives
-          and remain in their communities.
+          Explore self-guided courses on budgeting and building credit. The Fountain Fund supports
+          FreePass and shares learning resources here.
         </Text>
 
         <Pressable
           style={styles.ctaBtn}
-          onPress={() => router.push('/fountain-fund' as never)}
-          android_ripple={{ color: FreepassColors.primaryDark }}>
-          <IconSymbol name="globe" size={20} color={FreepassColors.white} />
-          <Text style={styles.ctaText}>WHAT IS THE FOUNTAIN FUND?</Text>
-        </Pressable>
-
-        <Pressable
-          style={[styles.ctaBtn, styles.ctaBtnAccent]}
           onPress={() => openWebUrl(BANZAI_URL)}
           android_ripple={{ color: FreepassColors.primaryDark }}>
           <IconSymbol name="book.fill" size={20} color={FreepassColors.white} />
-          <Text style={styles.ctaText}>FINANCIAL EDUCATION (BANZAI)</Text>
+          <Text style={styles.ctaText}>Open Banzai lessons</Text>
         </Pressable>
 
-        <Text style={styles.body}>
-          FreePass brings together resources and courses shared by The Fountain Fund to help you
-          achieve independence and financial stability.
-        </Text>
-        <Text style={styles.body}>
-          The Learning Academy offers self-guided courses and financial education materials.
-          New content is added over time — check back if you don&apos;t see what you need yet.
-        </Text>
-
-        <View style={styles.darkSection}>
-          <Text style={styles.darkText}>
-            Wondering how a loan is accessed through The Fountain Fund? Please use this link to review the process.
-          </Text>
-          <Pressable
-            style={styles.darkBtn}
-            onPress={() => router.push('/loan-inquiry' as never)}
-            android_ripple={{ color: FreepassColors.primaryDark }}>
-            <IconSymbol name="doc.text.fill" size={20} color={FreepassColors.white} />
-            <Text style={styles.ctaText}>NEW LOAN INQUIRY PROCESS</Text>
-          </Pressable>
-        </View>
-
-        <Text style={styles.sectionTitle}>FreePass Courses provided by The Fountain Fund</Text>
+        <Text style={styles.sectionTitle}>Courses</Text>
         {loading ? (
           <ActivityIndicator color={FreepassColors.primary} style={{ marginTop: 20 }} />
         ) : error ? <LoadError label="Courses" onRetry={() => setAttempt((n) => n + 1)} /> : courses.length === 0 ? (
@@ -130,14 +100,14 @@ export default function LearningAcademyScreen() {
 
         <View style={styles.darkSection}>
           <Text style={styles.darkText}>
-            The Fountain Fund may ask loan applicants to complete an FDIC Money Smart course —
-            check with staff about your application. You can review the courses here:
+            Practice budgeting, compare housing costs, and learn how credit scores work
+            with free Money Smart lessons from the FDIC.
           </Text>
           <Pressable
             style={styles.darkBtn}
             onPress={() => router.push('/money-smart' as never)}
             android_ripple={{ color: FreepassColors.primaryDark }}>
-            <Text style={styles.ctaText}>REVIEW MONEY SMART COURSES</Text>
+            <Text style={styles.ctaText}>Explore Money Smart</Text>
           </Pressable>
         </View>
       </ScrollView>
@@ -188,10 +158,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: 20,
   },
-  ctaBtnAccent: {
-    backgroundColor: FreepassColors.accent,
-  },
   ctaText: {
+    flexShrink: 1,
     fontSize: 15,
     fontWeight: '700',
     color: FreepassColors.white,

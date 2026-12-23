@@ -54,8 +54,7 @@ export default function StaffViewScreen() {
         <View style={styles.gateWrap}>
           <Text style={styles.gateTitle}>Staff only</Text>
           <Text style={styles.gateText}>
-            This area is for FreePass staff. If you work with The Fountain Fund and need access,
-            ask an administrator to enable staff access on your account.
+            This area is for FreePass staff. Ask a FreePass administrator if you need access.
           </Text>
         </View>
       </View>
